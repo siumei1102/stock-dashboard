@@ -10,15 +10,26 @@ st.title("📈 股票觀察 Dashboard")
 st.caption("Core ETF + Satellite + Exploratory Watchlist")
 
 watchlist = [
-    "CSPX.L", "QQQ", "VT", "IAUM", "IBIT",
-    "NVDA", "AVGO", "AMD", "TSM", "ASML",
-    "MSFT", "AMZN", "GOOGL", "META",
-    "CRWD", "PANW",
-    "ETN", "GEV", "VRT",
-    "LLY", "ISRG",
-    "V", "MA", "COST",
-    "RKLB", "ASTS",
-    "TSLA", "PLTR"
+    "QQQ",
+    "VT",
+    "NVDA",
+    "MSFT",
+    "AMZN",
+    "GOOGL",
+    "META",
+    "AVGO",
+    "TSM",
+    "ASML",
+    "PANW",
+    "CRWD",
+    "ETN",
+    "V",
+    "MA",
+    "COST",
+    "LLY",
+    "TSLA",
+    "PLTR",
+    "RKLB"
 ]
 
 @st.cache_data(ttl=3600)
