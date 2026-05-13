@@ -11,18 +11,35 @@ watchlist = ["QQQ", "NVDA", "MSFT", "AMZN", "GOOGL"]
 results = []
 
 for ticker in watchlist:
-    st.write(f"正在下載：{ticker}")
-    df = yf.download(ticker, period="6mo", interval="1d", progress=False)
+    try:
+        st.write(f"正在下載：{ticker}")
 
-    if df.empty:
-        st.error(f"{ticker} 沒有資料")
-    else:
-        price = float(df["Close"].iloc[-1])
+        df = yf.download(
+            ticker,
+            period="6mo",
+            interval="1d",
+            auto_adjust=True,
+            progress=False
+        )
+
+        if df.empty:
+            st.error(f"{ticker} 沒有資料")
+            continue
+
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+
+        close = df["Close"].squeeze()
+        price = float(close.iloc[-1])
+
         results.append({
             "代號": ticker,
             "現價": round(price, 2),
             "資料筆數": len(df)
         })
+
+    except Exception as e:
+        st.error(f"{ticker} 錯誤：{e}")
 
 result_df = pd.DataFrame(results)
 
